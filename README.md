@@ -54,7 +54,9 @@ This workaround was originally introduced for an incompatibility between newer g
 
 ![default desktop](https://github.com/user-attachments/assets/29ff479f-de54-4032-995d-d1be244ff4e7)
 
-## Used in books
+## Adoption
+
+### Books
 
 This project is introduced in the following books.
 
@@ -65,11 +67,29 @@ This project is introduced in the following books.
 * 出村公成, 萩原良信, 升谷保博, タン ジェフリー トゥ チュアン『ROS 2とPythonで作って学ぶAIロボット入門 改訂第2版』講談社, 2025  
   https://www.kspub.co.jp/book/detail/5386163.html
 
-## Used by
+### Educational institutions and conferences
 
-Projects that use this image or adapt its Dockerfiles.
+Publicly documented use by educational institutions and conferences.
 
-このイメージや Dockerfile を利用しているプロジェクトです。
+教育機関およびカンファレンスにおける公開された利用事例です。
+
+| Institution / conference | How this project is used | ROS 2 distro |
+| --- | --- | --- |
+| [The University of Tokyo — システム情報工学演習第三 (2022)](https://catalog.he.u-tokyo.ac.jp/detail?code=FEN-MP4702S1&year=2022) | Instructor Hideki Takase [reported using a Docker + VNC environment](https://x.com/takasehideki/status/1528993842900652032) for a 115-minute hands-on ROS 2 session. | Not specified |
+| [The University of Tokyo, Matsuo-Iwasawa Lab — Physical AI course](https://skinny-chord-c58.notion.site/5-ROS-2-2-2-2049a7a1061380fc8928e500eafc57d0) | Lecture materials document use of `tiryoh/ros2-desktop-vnc:humble` and a course-specific derivative image. | Humble |
+| [Kanazawa Institute of Technology — Robot Programming II](https://demura.net/education/lecture/22282.html) | The course uses the [AI Robot Book image](https://github.com/AI-Robot-Book/docker-ros2-desktop-ai-robot-book), which is modeled after this project's Foxy image. | Foxy-based derivative |
+| [The University of Texas at Dallas — CS 6341 Robotics](https://labs.utdallas.edu/irvl/courses/fall-2025-cs-6341-robotics/) | The course page recommends this project as a useful Docker-based ROS desktop environment for Mac users. | Not specified |
+| [FH Aachen — ROS-I Academy](https://ros2.fh-aachen.de/summer_school/Day0/setup.html) | Student setup instructions run `tiryoh/ros2-desktop-vnc:foxy`. | Foxy |
+| [Brandeis University — Autonomous Robotics Lab](https://campus-rover.gitbook.io/lab-notebook/fiiva/ros2_docker-tutorial) | The ROS 2 Docker tutorial runs `tiryoh/ros2-desktop-vnc:iron`. | Iron |
+| [The University of Hong Kong — Robocon training](https://docs.m2stud.io/cs/linux/setup/) | Software trainee materials run `tiryoh/ros2-desktop-vnc:jazzy`. | Jazzy |
+| [Georgia Tech RoboJackets — ROS and C++ introduction](https://rj-rc-software.readthedocs.io/en/latest/introduction.html) | Introductory materials run `ghcr.io/tiryoh/ros2-desktop-vnc:humble`. | Humble |
+| [ROSCon 2025/2026 — ROS 2 Networking Redefined: Deep Dive into RMW Zenoh workshop](https://github.com/ZettaScaleLabs/roscon2025_workshop) | The hands-on workshop's multi-container Docker environment is based on this project. | Jazzy |
+
+### Projects and derivatives
+
+Software projects and reusable images that use this image or adapt its Dockerfiles.
+
+このイメージまたは Dockerfile を利用・派生したソフトウェアプロジェクトと再利用可能なイメージです。
 
 * [AI-Robot-Book-Humble](https://github.com/AI-Robot-Book-Humble)  
   Support materials for『ROS 2とPythonで作って学ぶAIロボット入門 改訂第2版』. The Docker environment is based on the Humble image of this repository.
@@ -180,7 +200,9 @@ cd galactic && docker build -t tiryoh/ros2-desktop-vnc:galactic .
 Docker tags and build logs are listed on this page.  
 https://github.com/Tiryoh/docker-ros2-desktop-vnc/wiki
 
-## Related projects
+## Alternatives and origins
+
+### Alternative
 
 * [atinfinity/nvidia-egl-desktop-ros2](https://github.com/atinfinity/nvidia-egl-desktop-ros2)  
   ROS 2 on a KDE Plasma desktop with NVIDIA GPU support, accessible via VNC or [Selkies](https://github.com/selkies-project/selkies-gstreamer) (full desktop streaming with WebRTC). For users who need GPU acceleration.
