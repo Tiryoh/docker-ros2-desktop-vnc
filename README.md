@@ -60,6 +60,10 @@ The examples below include use of the [ROS 1 version](https://github.com/Tiryoh/
 
 以下の事例には、このプロジェクトの一部である [ROS 1 版](https://github.com/Tiryoh/docker-ros-desktop-vnc) の利用も含みます。
 
+If you use this project in a book, course, event, or software project, pull requests adding it to this list are welcome.
+
+書籍・講義・イベント・ソフトウェアプロジェクトなどでの利用事例があれば、このリストへの追加 PR をお待ちしています。
+
 ### Books
 
 This project is introduced in the following books.
