@@ -56,6 +56,10 @@ This workaround was originally introduced for an incompatibility between newer g
 
 ## Adoption
 
+The examples below include use of the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc), which is part of this project.
+
+以下の事例には、このプロジェクトの一部である [ROS 1 版](https://github.com/Tiryoh/docker-ros-desktop-vnc) の利用も含みます。
+
 ### Books
 
 This project is introduced in the following books.
@@ -96,7 +100,7 @@ Software projects and reusable images that use this image or adapt its Dockerfil
 * [OUXT-Polaris/ros_handson](https://github.com/OUXT-Polaris/ros_handson)  
   ROS 2 hands-on materials. Uses `tiryoh/ros2-desktop-vnc:humble` as the base image.
 * [unity3d-jp/Unity-ROS-MobileRobot-UI-Tutorial](https://github.com/unity3d-jp/Unity-ROS-MobileRobot-UI-Tutorial)  
-  Unity Japan tutorial for mobile robot UI with Unity and ROS. Uses a Docker environment with web VNC.
+  Unity Japan tutorial for mobile robot UI with Unity and ROS. Uses `tiryoh/ros-desktop-vnc:melodic` from the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc) as the base image.
 * [Unity-Technologies/Robotics-Nav2-SLAM-Example](https://github.com/Unity-Technologies/Robotics-Nav2-SLAM-Example)  
   Official Unity Robotics example for Nav2 + SLAM. The ROS 2 Docker environment is adapted from this repository.
 
@@ -210,9 +214,13 @@ https://github.com/Tiryoh/docker-ros2-desktop-vnc/wiki
 ### Based on
 
 * [fcwu/docker-ubuntu-vnc-desktop](https://github.com/fcwu/docker-ubuntu-vnc-desktop)  
-  Ubuntu LXDE/LXQt desktop accessible via a web VNC interface (`dorowu/ubuntu-desktop-lxde-vnc`). Earlier Dockerfiles in this repository were based on this project.
+  Ubuntu LXDE/LXQt desktop accessible via a web VNC interface (`dorowu/ubuntu-desktop-lxde-vnc`). The deprecated `dashing`, `eloquent`, and `galactic` Dockerfiles use this image as their base.
 * [AtsushiSaito/docker-ubuntu-sweb](https://github.com/AtsushiSaito/docker-ubuntu-sweb)  
-  Ubuntu MATE desktop accessible via noVNC. The current Dockerfiles are derived from this project, but do not track the latest upstream.
+  Ubuntu MATE desktop accessible via noVNC. The other Dockerfiles (`foxy`, `humble`, `iron`, `jazzy`, `kilted`, `lyrical`, and `rolling`) are derived from this project and have since been maintained independently.
+* [atinfinity/docker-ubuntu-sweb](https://github.com/atinfinity/docker-ubuntu-sweb)  
+  A fork of AtsushiSaito/docker-ubuntu-sweb. The TigerVNC startup workaround for Ubuntu 26.04 in the `lyrical` Dockerfile is based on this fork.
+
+See [Acknowledgements](#acknowledgements) for license information.
 
 ## License
 
@@ -238,7 +246,8 @@ limitations under the License.
 ### Acknowledgements
 
 * This Dockerfile is based on [AtsushiSaito/docker-ubuntu-sweb](https://github.com/AtsushiSaito/docker-ubuntu-sweb), licensed under the [Apache License 2.0](https://github.com/AtsushiSaito/docker-ubuntu-sweb/blob/5e7ba8571d2f4d1e4fca0c1527d090c20f7f5e90/LICENSE).
-* This Dockerfile is based on [fcwu/ubuntu-desktop-lxde-vnc](https://github.com/fcwu/docker-ubuntu-vnc-desktop), licensed under the [Apache License 2.0](https://github.com/fcwu/docker-ubuntu-vnc-desktop/blob/60f9ae18e71e9fabbfb23f67b212e64ab72c206e/LICENSE).
+* This Dockerfile is based on [fcwu/docker-ubuntu-vnc-desktop](https://github.com/fcwu/docker-ubuntu-vnc-desktop), licensed under the [Apache License 2.0](https://github.com/fcwu/docker-ubuntu-vnc-desktop/blob/60f9ae18e71e9fabbfb23f67b212e64ab72c206e/LICENSE).
+* The TigerVNC startup workaround in the `lyrical` Dockerfile is based on [atinfinity/docker-ubuntu-sweb](https://github.com/atinfinity/docker-ubuntu-sweb), licensed under the [Apache License 2.0](https://github.com/atinfinity/docker-ubuntu-sweb/blob/bd3ab0aee533f2c6d12d19050a434f62c6c2334e/LICENSE).
 
 ## Star History
 
