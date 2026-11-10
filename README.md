@@ -56,19 +56,17 @@ This workaround was originally introduced for an incompatibility between newer g
 
 ## Adoption
 
-The examples below include use of the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc), which is part of this project.
-
-以下の事例には、このプロジェクトの一部である [ROS 1 版](https://github.com/Tiryoh/docker-ros-desktop-vnc) の利用も含みます。
-
+This section lists books, educational institutions, conferences, and software projects that use this project.
+The examples include use of the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc), which is part of this project.
 If you use this project in a book, course, event, or software project, pull requests adding it to this list are welcome.
 
-書籍・講義・イベント・ソフトウェアプロジェクトなどでの利用事例があれば、このリストへの追加 PR をお待ちしています。
+このプロジェクトを利用している書籍・教育機関・カンファレンス・ソフトウェアプロジェクトの事例です。
+このプロジェクトの一部である [ROS 1 版](https://github.com/Tiryoh/docker-ros-desktop-vnc) の利用も含みます。
+利用事例があれば、このリストへの追加 PR をお待ちしています。
 
 ### Books
 
 This project is introduced in the following books.
-
-このプロジェクトは、以下の書籍で紹介されています。
 
 * 小倉崇『ROSではじめるロボットプログラミング［改訂版］』工学社, 2021  
   https://www.kohgakusha.co.jp/books/detail/978-4-7775-2168-5
@@ -78,8 +76,6 @@ This project is introduced in the following books.
 ### Educational institutions and conferences
 
 Publicly documented use by educational institutions and conferences.
-
-教育機関およびカンファレンスにおける公開された利用事例です。
 
 | Institution / conference | How this project is used | ROS 2 distro |
 | --- | --- | --- |
@@ -96,8 +92,6 @@ Publicly documented use by educational institutions and conferences.
 ### Projects and derivatives
 
 Software projects and reusable images that use this image or adapt its Dockerfiles.
-
-このイメージまたは Dockerfile を利用・派生したソフトウェアプロジェクトと再利用可能なイメージです。
 
 * [AI-Robot-Book-Humble](https://github.com/AI-Robot-Book-Humble)  
   Support materials for『ROS 2とPythonで作って学ぶAIロボット入門 改訂第2版』. The Docker environment is based on the Humble image of this repository.
