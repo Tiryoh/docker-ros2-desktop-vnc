@@ -54,6 +54,54 @@ This workaround was originally introduced for an incompatibility between newer g
 
 ![default desktop](https://github.com/user-attachments/assets/29ff479f-de54-4032-995d-d1be244ff4e7)
 
+## Adoption
+
+This section lists books, educational institutions, conferences, and software projects that use this project.
+The examples include use of the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc), which is part of this project.
+If you use this project in a book, course, event, or software project, pull requests adding it to this list are welcome.
+
+このプロジェクトを利用している書籍・教育機関・カンファレンス・ソフトウェアプロジェクトの事例です。
+このプロジェクトの一部である [ROS 1 版](https://github.com/Tiryoh/docker-ros-desktop-vnc) の利用も含みます。
+利用事例があれば、このリストへの追加 PR をお待ちしています。
+
+### Books
+
+This project is introduced in the following books.
+
+* 小倉崇『ROSではじめるロボットプログラミング［改訂版］』工学社, 2021  
+  https://www.kohgakusha.co.jp/books/detail/978-4-7775-2168-5
+* 出村公成, 萩原良信, 升谷保博, タン ジェフリー トゥ チュアン『ROS 2とPythonで作って学ぶAIロボット入門 改訂第2版』講談社, 2025  
+  https://www.kspub.co.jp/book/detail/5386163.html
+
+### Educational institutions and conferences
+
+Publicly documented use by educational institutions and conferences.
+
+| Institution / conference | How this project is used | ROS 2 distro |
+| --- | --- | --- |
+| [The University of Tokyo — システム情報工学演習第三 (2022)](https://catalog.he.u-tokyo.ac.jp/detail?code=FEN-MP4702S1&year=2022) | Instructor Hideki Takase [reported using a Docker + VNC environment](https://x.com/takasehideki/status/1528993842900652032) for a 115-minute hands-on ROS 2 session. | Not specified |
+| [The University of Tokyo, Matsuo-Iwasawa Lab — Physical AI course](https://skinny-chord-c58.notion.site/5-ROS-2-2-2-2049a7a1061380fc8928e500eafc57d0) | Lecture materials document use of `tiryoh/ros2-desktop-vnc:humble` and a course-specific derivative image. | Humble |
+| [Kanazawa Institute of Technology — Robot Programming II](https://demura.net/education/lecture/22282.html) | The course uses the [AI Robot Book image](https://github.com/AI-Robot-Book/docker-ros2-desktop-ai-robot-book), which is modeled after this project's Foxy image. | Foxy-based derivative |
+| [The University of Texas at Dallas — CS 6341 Robotics](https://labs.utdallas.edu/irvl/courses/fall-2025-cs-6341-robotics/) | The course page recommends this project as a useful Docker-based ROS desktop environment for Mac users. | Not specified |
+| [FH Aachen — ROS-I Academy](https://ros2.fh-aachen.de/summer_school/Day0/setup.html) | Student setup instructions run `tiryoh/ros2-desktop-vnc:foxy`. | Foxy |
+| [Brandeis University — Autonomous Robotics Lab](https://campus-rover.gitbook.io/lab-notebook/fiiva/ros2_docker-tutorial) | The ROS 2 Docker tutorial runs `tiryoh/ros2-desktop-vnc:iron`. | Iron |
+| [The University of Hong Kong — Robocon training](https://docs.m2stud.io/cs/linux/setup/) | Software trainee materials run `tiryoh/ros2-desktop-vnc:jazzy`. | Jazzy |
+| [Georgia Tech RoboJackets — ROS and C++ introduction](https://rj-rc-software.readthedocs.io/en/latest/introduction.html) | Introductory materials run `ghcr.io/tiryoh/ros2-desktop-vnc:humble`. | Humble |
+| [ROSCon 2025/2026 — ROS 2 Networking Redefined: Deep Dive into RMW Zenoh workshop](https://github.com/ZettaScaleLabs/roscon2025_workshop) | The hands-on workshop's multi-container Docker environment is based on this project. | Jazzy |
+
+### Projects and derivatives
+
+Software projects and reusable images that use this image or adapt its Dockerfiles.
+
+* [AI-Robot-Book-Humble](https://github.com/AI-Robot-Book-Humble)  
+  Support materials for『ROS 2とPythonで作って学ぶAIロボット入門 改訂第2版』. The Docker environment is based on the Humble image of this repository.
+* [OUXT-Polaris/ros_handson](https://github.com/OUXT-Polaris/ros_handson)  
+  ROS 2 hands-on materials. Uses `tiryoh/ros2-desktop-vnc:humble` as the base image.
+* [unity3d-jp/Unity-ROS-MobileRobot-UI-Tutorial](https://github.com/unity3d-jp/Unity-ROS-MobileRobot-UI-Tutorial)  
+  Unity Japan tutorial for mobile robot UI with Unity and ROS. Uses `tiryoh/ros-desktop-vnc:melodic` from the [ROS 1 version](https://github.com/Tiryoh/docker-ros-desktop-vnc) as the base image.
+* [Unity-Technologies/Robotics-Nav2-SLAM-Example](https://github.com/Unity-Technologies/Robotics-Nav2-SLAM-Example)  
+  Official Unity Robotics example for Nav2 + SLAM. The ROS 2 Docker environment is adapted from this repository.
+
 ## Build
 
 To build Docker image from this Dockerfile, run the following command.
@@ -154,14 +202,23 @@ cd galactic && docker build -t tiryoh/ros2-desktop-vnc:galactic .
 Docker tags and build logs are listed on this page.  
 https://github.com/Tiryoh/docker-ros2-desktop-vnc/wiki
 
-## Related projects
+## Alternatives and origins
 
-* https://github.com/atinfinity/nvidia-egl-desktop-ros2
-  * Dockerfile to use ROS 2 on Xfce Desktop container with NVIDIA GPU support via VNC/[Selkies](https://github.com/selkies-project/selkies-gstreamer)(Full desktop streaming with WebRTC)
-* https://github.com/fcwu/docker-ubuntu-vnc-desktop
-  * Dockerfile to access Ubuntu Xfce/LXDE/LxQT desktop environment via web VNC interface
-* https://github.com/AtsushiSaito/docker-ubuntu-sweb
-  * Dockerfile to access Ubuntu MATE desktop environment via web VNC interface
+### Alternative
+
+* [atinfinity/nvidia-egl-desktop-ros2](https://github.com/atinfinity/nvidia-egl-desktop-ros2)  
+  ROS 2 on a KDE Plasma desktop with NVIDIA GPU support, accessible via VNC or [Selkies](https://github.com/selkies-project/selkies-gstreamer) (full desktop streaming with WebRTC). For users who need GPU acceleration.
+
+### Based on
+
+* [fcwu/docker-ubuntu-vnc-desktop](https://github.com/fcwu/docker-ubuntu-vnc-desktop)  
+  Ubuntu LXDE/LXQt desktop accessible via a web VNC interface (`dorowu/ubuntu-desktop-lxde-vnc`). The deprecated `dashing`, `eloquent`, and `galactic` Dockerfiles use this image as their base.
+* [AtsushiSaito/docker-ubuntu-sweb](https://github.com/AtsushiSaito/docker-ubuntu-sweb)  
+  Ubuntu MATE desktop accessible via noVNC. The other Dockerfiles (`foxy`, `humble`, `iron`, `jazzy`, `kilted`, `lyrical`, and `rolling`) are derived from this project and have since been maintained independently.
+* [atinfinity/docker-ubuntu-sweb](https://github.com/atinfinity/docker-ubuntu-sweb)  
+  A fork of AtsushiSaito/docker-ubuntu-sweb. The TigerVNC startup workaround for Ubuntu 26.04 in the `lyrical` Dockerfile is based on this fork.
+
+See [Acknowledgements](#acknowledgements) for license information.
 
 ## License
 
@@ -187,7 +244,8 @@ limitations under the License.
 ### Acknowledgements
 
 * This Dockerfile is based on [AtsushiSaito/docker-ubuntu-sweb](https://github.com/AtsushiSaito/docker-ubuntu-sweb), licensed under the [Apache License 2.0](https://github.com/AtsushiSaito/docker-ubuntu-sweb/blob/5e7ba8571d2f4d1e4fca0c1527d090c20f7f5e90/LICENSE).
-* This Dockerfile is based on [fcwu/ubuntu-desktop-lxde-vnc](https://github.com/fcwu/docker-ubuntu-vnc-desktop), licensed under the [Apache License 2.0](https://github.com/fcwu/docker-ubuntu-vnc-desktop/blob/60f9ae18e71e9fabbfb23f67b212e64ab72c206e/LICENSE).
+* This Dockerfile is based on [fcwu/docker-ubuntu-vnc-desktop](https://github.com/fcwu/docker-ubuntu-vnc-desktop), licensed under the [Apache License 2.0](https://github.com/fcwu/docker-ubuntu-vnc-desktop/blob/60f9ae18e71e9fabbfb23f67b212e64ab72c206e/LICENSE).
+* The TigerVNC startup workaround in the `lyrical` Dockerfile is based on [atinfinity/docker-ubuntu-sweb](https://github.com/atinfinity/docker-ubuntu-sweb), licensed under the [Apache License 2.0](https://github.com/atinfinity/docker-ubuntu-sweb/blob/bd3ab0aee533f2c6d12d19050a434f62c6c2334e/LICENSE).
 
 ## Star History
 
