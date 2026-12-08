@@ -46,12 +46,25 @@ uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
 
 Do not use floating refs such as `@v7`, `@main`, `@master`, or `@beta` for third-party Actions.
 
+## Dockerfile: base image tags
+
+Pin Ubuntu base images to dated snapshot tags (`FROM ubuntu:<codename>-YYYYMMDD`, e.g. `ubuntu:resolute-20260421`), not floating tags such as `ubuntu:24.04` or `ubuntu:noble`.
+Updates are handled by `.github/dependabot.yml`.
+
 ## Dockerfile: ros-apt-source
 
 When a Dockerfile installs ROS via `ros-apt-source`, pin the version with `ARG ROS_APT_SOURCE_VERSION=...`.
 Do not resolve `releases/latest` at image build time.
 
 Updates are handled by `.github/workflows/update-ros-apt-source.yml` (monthly / manual).
+
+## Deprecated / EOL distros
+
+Do not modify deprecated or EOL distro directories (e.g. `dashing*`, `eloquent`, `foxy`, `galactic*`, `iron`, `kilted`) unless explicitly requested.
+
+## Adding a new ROS 2 distro
+
+Update all of the following together: `<distro>/Dockerfile`, `<distro>/entrypoint.sh`, `.github/workflows/test-<distro>.yml`, `.github/workflows/deploy-<distro>.yml`, `.github/dependabot.yml`, `docker-bake.hcl`, and `README.md`.
 
 ## README: seccomp workaround
 
