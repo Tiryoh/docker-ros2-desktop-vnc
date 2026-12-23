@@ -25,21 +25,41 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download and extract the vulnerability DB
+      - name: Download and extract the vulnerability DB and Java DB
         run: |
-          mkdir -p $GITHUB_WORKSPACE/.cache/trivy/db
-          oras copy ghcr.io/aquasecurity/trivy-db:2 ghcr.io/tiryoh/aquasecurity/trivy-db:2 || echo "err"
-          oras pull ghcr.io/aquasecurity/trivy-db:2 || oras pull ghcr.io/tiryoh/aquasecurity/trivy-db:2
-          tar -xzf db.tar.gz -C $GITHUB_WORKSPACE/.cache/trivy/db
-          rm db.tar.gz
+          # fetch <repo:tag> <archive> <dest dir> <max age in days>
+          # Mirrors the upstream DB to ghcr.io/tiryoh as a fallback for upstream pull errors
+          # (e.g. TOOMANYREQUESTS), and fails if the extracted DB is older than <max age>.
+          fetch() {
+            local ref="$1" archive="$2" dest="$3" max_age_days="$4"
+            local upstream="ghcr.io/aquasecurity/${ref}"
+            local mirror="ghcr.io/tiryoh/aquasecurity/${ref}"
 
-      - name: Download and extract the Java DB
-        run: |
-          mkdir -p $GITHUB_WORKSPACE/.cache/trivy/java-db
-          oras copy ghcr.io/aquasecurity/trivy-java-db:1 ghcr.io/tiryoh/aquasecurity/trivy-java-db:1 || echo "err"
-          oras pull ghcr.io/aquasecurity/trivy-java-db:1 || oras pull ghcr.io/tiryoh/aquasecurity/trivy-java-db:1
-          tar -xzf javadb.tar.gz -C $GITHUB_WORKSPACE/.cache/trivy/java-db
-          rm javadb.tar.gz
+            if ! oras copy "$upstream" "$mirror"; then
+              echo "::warning::Failed to mirror ${upstream} to ${mirror}"
+            fi
+            if ! oras pull "$upstream"; then
+              echo "::warning::Failed to pull ${upstream}; falling back to ${mirror}"
+              oras pull "$mirror"
+            fi
+
+            mkdir -p "$dest"
+            tar -xzf "$archive" -C "$dest"
+            rm "$archive"
+
+            local updated_at age_days
+            updated_at=$(jq -r '.UpdatedAt' "$dest/metadata.json")
+            age_days=$(( ( $(date +%s) - $(date -d "$updated_at" +%s) ) / 86400 ))
+            echo "${ref}: UpdatedAt=${updated_at} (${age_days} days old)"
+            if [ "$age_days" -ge "$max_age_days" ]; then
+              echo "::error::${ref} is ${age_days} days old (UpdatedAt=${updated_at}, limit ${max_age_days} days)"
+              return 1
+            fi
+          }
+
+          # trivy-db is rebuilt every 6 hours, trivy-java-db daily
+          fetch trivy-db:2 db.tar.gz "$GITHUB_WORKSPACE/.cache/trivy/db" 2
+          fetch trivy-java-db:1 javadb.tar.gz "$GITHUB_WORKSPACE/.cache/trivy/java-db" 7
 
       - name: Cache DBs
         uses: actions/cache/save@v6.1.0
