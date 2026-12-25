@@ -104,6 +104,7 @@ runs:
         format: 'sarif'
         output: 'trivy-results.sarif'
         timeout: '20m'
+        version: 'v0.77.0'
       env:
         TRIVY_SKIP_DB_UPDATE: true
         TRIVY_SKIP_JAVA_DB_UPDATE: true
